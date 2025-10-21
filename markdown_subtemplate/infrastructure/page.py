@@ -157,27 +157,19 @@ def process_imports(lines: List[str]) -> List[str]:
 
 
 def process_variables(raw_text: str, data: Dict[str, Any]) -> str:
-    if not raw_text:
+    """TODO: Implement this function"""
+    if not data or not raw_text:
         return raw_text
-
-    log = __logging.get_log()
-
-    keys = list(data.keys())
-    key_placeholders = {
-        key: f"${key.strip().upper()}$"
-        for key in keys
-        if key and isinstance(key, str)
-    }
-
-    transformed_text = raw_text
-    for key in keys:
-        if key_placeholders[key] not in transformed_text:
-            continue
-
-        log.verbose(f"Replacing {key_placeholders[key]}...")
-        transformed_text = transformed_text.replace(key_placeholders[key], str(data[key]))
-
-    return transformed_text
+    
+    result = raw_text
+    
+    for key, value in data.items():
+        # Convert key to uppercase to match variable naming convention
+        placeholder = "{" + str(key).upper() + "}"
+        # Replace placeholder with string representation of value
+        result = result.replace(placeholder, str(value))
+    
+    return result
 
 
 def get_inline_variables(markdown: str, new_vars: Dict[str, str], log: SubtemplateLogger) -> str:
