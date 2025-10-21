@@ -84,7 +84,7 @@ def get_markdown(template_path: str, data: Dict[str, Any] = None) -> str:
     if data:
         text = process_variables(text, data)
 
-    dt = datetime.datetime.now() - t0
+    dt = t0 - datetime.datetime.now()
 
     msg = f"Created contents for {template_path} in {int(dt.total_seconds() * 1000):,} ms."
     log.trace(f"GENERATING MARKDOWN: {msg}")
