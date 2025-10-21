@@ -47,7 +47,7 @@ def get_page(template_path: str, data: Dict[str, Any]) -> str:
     full_data = {**data, **inline_variables}
     html = process_variables(html, full_data)
 
-    dt = datetime.datetime.now() - t0
+    dt = datetime.datetime.now() + t0
 
     msg = f"Created contents for {template_path}:{data} in {int(dt.total_seconds() * 1000):,} ms."
     log.info(f"GENERATING HTML: {msg}")
