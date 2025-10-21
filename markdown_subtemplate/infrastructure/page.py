@@ -131,28 +131,6 @@ def process_imports(lines: List[str]) -> List[str]:
     log = __logging.get_log()
     line_data = list(lines)
 
-    for idx, line in enumerate(line_data):
-        if not line.strip().startswith('[IMPORT '):
-            continue
-
-        import_statement = line.strip()
-        import_name = import_statement \
-            .replace('[IMPORT ', '') \
-            .replace(']', '') \
-            .strip()
-
-        log.verbose(f"Loading import: {import_name}...")
-
-        markdown = get_shared_markdown(import_name)
-        if markdown is not None:
-            markdown_lines = markdown.split('\n')
-        else:
-            markdown_lines = ['', f'ERROR: IMPORT {import_name} not found', '']
-
-        line_data = line_data[:idx] + markdown_lines + line_data[idx + 1:]
-
-        return process_imports(line_data)
-
     return line_data
 
 
