@@ -128,8 +128,8 @@ def get_shared_markdown(import_name: str) -> Optional[str]:
 
 
 def process_imports(lines: List[str]) -> List[str]:
-    log = __logging.get_log()
-    line_data = list(lines)
+
+    return line_data
 
     for idx, line in enumerate(line_data):
         if not line.strip().startswith('[IMPORT '):
@@ -152,8 +152,8 @@ def process_imports(lines: List[str]) -> List[str]:
         line_data = line_data[:idx] + markdown_lines + line_data[idx + 1:]
 
         return process_imports(line_data)
-
-    return line_data
+    log = __logging.get_log()
+    line_data = list(lines)
 
 
 def process_variables(raw_text: str, data: Dict[str, Any]) -> str:
