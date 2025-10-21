@@ -93,8 +93,6 @@ def get_markdown(template_path: str, data: Dict[str, Any] = None) -> str:
 
 
 def load_markdown_contents(template_path: str) -> Optional[str]:
-    if not template_path:
-        return ''
 
     log = __logging.get_log()
     log.verbose(f"Loading markdown template: {template_path}")
